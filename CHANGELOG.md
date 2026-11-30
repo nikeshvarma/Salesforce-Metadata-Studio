@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.5
+
+- **The repository's new address, everywhere:** `github.com/nikeshvarma/Salesforce-Metadata-Studio`.
+  - It's in the README's CI, release and licence badges, and its link to the latest release.
+  - It's in `package.json`'s repository, issues and homepage links. Those also give the extension's Source, Issues and Learn links, and the screenshots' addresses inside the `.vsix`.
+  - A test now checks that every GitHub link in the README goes to the repository `package.json` names.
+
 ## 1.2.4
 
 - **CI and release workflows on current GitHub Actions.**

@@ -433,7 +433,12 @@ test('README: relative links in the repository, full addresses in the .vsix; eve
   const root = path.join(__dirname, '..');
   const pkg = require('../package.json');
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  const BASE = 'https://github.com/nikeshvarma/Metadata-Studio';
+  // the repository's address, from package.json (git URL without .git), as the pack script works it out
+  const BASE = String(pkg.repository.url || pkg.repository).replace(/^git\+/, '').replace(/\.git$/, '');
+  // every GitHub link in the README is to this repository, the one package.json names
+  for (const [, u] of readme.matchAll(/https:\/\/(?:github\.com|img\.shields\.io\/github\/v\/release)\/nikeshvarma\/([\w.-]+)/g)) assert.strictEqual(u, BASE.split('/').pop(), 'README links to another repository: ' + u);
+  assert.strictEqual(pkg.bugs.url, BASE + '/issues');
+  assert.strictEqual(pkg.homepage, BASE + '#readme');
   const imgs = md => [...md.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].filter(m => !/badge|shields\.io/.test(m[2]));
   const relative = md => [...md.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]).filter(h => !/^(https?:|#)/.test(h));
   const shotsDir = path.join(root, 'media', 'readme');

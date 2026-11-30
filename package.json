@@ -2,19 +2,19 @@
   "name": "metadata-studio",
   "displayName": "Metadata Studio",
   "description": "Find any component in a Salesforce org as you type, and retrieve it in one click. A faster alternative to the Org Browser.",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "publisher": "nikeshvarma",
   "author": {
     "name": "Nikesh Varma"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nikeshvarma/Metadata-Studio.git"
+    "url": "https://github.com/nikeshvarma/Salesforce-Metadata-Studio.git"
   },
   "bugs": {
-    "url": "https://github.com/nikeshvarma/Metadata-Studio/issues"
+    "url": "https://github.com/nikeshvarma/Salesforce-Metadata-Studio/issues"
   },
-  "homepage": "https://github.com/nikeshvarma/Metadata-Studio#readme",
+  "homepage": "https://github.com/nikeshvarma/Salesforce-Metadata-Studio#readme",
   "license": "Apache-2.0",
   "icon": "images/metadata-studio.png",
   "galleryBanner": {

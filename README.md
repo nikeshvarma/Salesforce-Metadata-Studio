@@ -1,6 +1,6 @@
 # Metadata Studio
 
-[![CI](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Metadata-Studio)](https://github.com/nikeshvarma/Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Salesforce-Metadata-Studio)](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 
 **Find any component in a Salesforce org as you type, and retrieve it in one click.**
 
@@ -104,7 +104,7 @@ Every colour comes from your VS Code theme, so the page matches light, dark, hig
 
 ## Installation
 
-1. Download `metadata-studio-<version>.vsix` from the [latest release](https://github.com/nikeshvarma/Metadata-Studio/releases/latest).
+1. Download `metadata-studio-<version>.vsix` from the [latest release](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/releases/latest).
 2. In VS Code, open the Extensions view, choose **…** › **Install from VSIX…**, and pick the file.
 
 Or from a terminal: `code --install-extension metadata-studio-<version>.vsix`
