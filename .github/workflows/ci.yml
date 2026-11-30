@@ -52,7 +52,7 @@ jobs:
         run: python test/page/check.py
       - name: Keep the screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: page-screenshots
           path: test/page/*.png
@@ -88,7 +88,7 @@ jobs:
           cp -r test /tmp/vsix/extension/
           node /tmp/vsix/extension/test/run.js
       - name: Keep the .vsix
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: metadata-studio-vsix
           path: dist/*.vsix
