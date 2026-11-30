@@ -1,6 +1,6 @@
 # Metadata Studio
 
-[![CI](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/MeSalesforce-Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Salesforce-Metadata-Studio)](https://github.com/nikeshvarma/Salesforce-Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Metadata-Studio)](https://github.com/nikeshvarma/Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 
 **Find any component in a Salesforce org as you type, and retrieve it in one click.**
 

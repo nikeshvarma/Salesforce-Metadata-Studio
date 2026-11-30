@@ -2,7 +2,7 @@
   "name": "metadata-studio",
   "displayName": "Metadata Studio",
   "description": "Find any component in a Salesforce org as you type, and retrieve it in one click. A faster alternative to the Org Browser.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "publisher": "nikeshvarma",
   "author": {
     "name": "Nikesh Varma"

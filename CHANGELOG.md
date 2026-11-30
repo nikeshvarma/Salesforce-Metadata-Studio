@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.4
+
+- **CI and release workflows on current GitHub Actions.**
+  - `actions/checkout` goes to v7 and `actions/setup-python` to v7. Their old versions ran on Node 20, which GitHub has removed from its runners for actions.
+  - `actions/setup-node` and `actions/upload-artifact` are on v7 too.
+  - The extension itself is unchanged.
+
 ## 1.2.3
 
 - **Fixed: the README's screenshots didn't show on GitHub in a private repository.** They were linked by their full GitHub address, which GitHub fetches anonymously, so a private repository answers 404. The README now uses relative paths, which GitHub shows whether the repository is public or private. The pack script turns them into full addresses inside the `.vsix`, so they show on the extension's page in VS Code once the repository is public.
