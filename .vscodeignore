@@ -1,0 +1,14 @@
+# Only used if you package with vsce; tools/pack.js ships an explicit list instead.
+.github/**
+media/readme/**
+.vscode/**
+dist/**
+test/**
+tools/**
+**/*.vsix
+.editorconfig
+.gitattributes
+.gitignore
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md

@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+/* A stand-in Salesforce CLI: answers like sf --json does, and writes retrieved files into the project. */
+const fs = require('fs');
+const path = require('path');
+const args = process.argv.slice(2);
+if (process.env.FAKE_SF_LOG) fs.appendFileSync(process.env.FAKE_SF_LOG, JSON.stringify({ args, cwd: process.cwd() }) + '\n');
+const out = j => { process.stdout.write(JSON.stringify(j, null, 2)); process.exit(j.status || 0); };
+const flag = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const mode = process.env.FAKE_SF_MODE || '';
+const cmd = args.slice(0, 3).join(' ');
+process.stderr.write(' ›   Warning: @salesforce/cli update available from 2.90.0 to 2.112.6.\n');
+
+if (args[0] === 'org' && args[1] === 'list') {
+  if (mode === 'noorgs') out({ status: 0, result: { other: [], sandboxes: [], nonScratchOrgs: [], devHubs: [], scratchOrgs: [] } });
+  out({ status: 0, result: {
+    other: [],
+    sandboxes: [{ alias: 'dev1', username: 'you@acme.com.dev1', isDefaultUsername: true, connectedStatus: 'Connected', isSandbox: true, instanceUrl: 'https://acme--dev1.sandbox.my.salesforce.com' }],
+    nonScratchOrgs: [
+      { alias: 'dev1', username: 'you@acme.com.dev1', isDefaultUsername: true, connectedStatus: 'Connected', isSandbox: true },
+      { alias: 'uat', username: 'you@acme.com.uat', connectedStatus: 'Connected', isSandbox: true }],
+    devHubs: [], scratchOrgs: [] } });
+}
+if (args[0] === 'org' && (args[1] === 'display' || (args[1] === 'auth' && args[2] === 'show-access-token'))) {
+  const org = flag('--target-org');
+  if (org === 'expired') out({ status: 1, name: 'NoAuthInfoFound', message: 'No authorization information found for expired.' });
+  // like the real CLI: the saved token is handed out as it is, expired or not, until a command calls the org
+  const stale = /stale|dead/.test(mode) && !(process.env.FAKE_SF_STATE && fs.existsSync(process.env.FAKE_SF_STATE));
+  const token = (stale ? 'STALE-' : 'TOKEN-') + org + '-' + Date.now() + '-xxxxxxxxxxxxxxxx';
+  if (args[2] === 'show-access-token') { if (/legacy/.test(mode)) out({ status: 127, name: 'CommandNotFound', message: 'org auth show-access-token is not a sf command.' }); out({ status: 0, result: { accessToken: token }, warnings: ['This command exposes a sensitive Access Token…'] }); }
+  // like CLI 2.136 and later, org display hides the token; a legacy CLI shows it
+  out({ status: 0, result: { accessToken: /legacy/.test(mode) ? token : "[REDACTED] Use 'sf org auth show-access-token' to view", instanceUrl: process.env.FAKE_SF_INSTANCE, apiVersion: '66.0', username: org === 'dev1' ? 'you@acme.com.dev1' : org, alias: org } });
+}
+if (args[0] === 'data' && args[1] === 'query') {
+  if (/dead/.test(mode)) out({ status: 1, name: 'RefreshTokenError', message: 'Error authenticating with the refresh token due to: expired access/refresh token' });
+  if (process.env.FAKE_SF_STATE) fs.writeFileSync(process.env.FAKE_SF_STATE, 'refreshed');
+  out({ status: 0, result: { records: [{ Id: '00D000000000001' }], totalSize: 1, done: true } });
+}
+if (cmd === 'project retrieve start') {
+  const manifest = fs.readFileSync(flag('--manifest'), 'utf8');
+  if (mode === 'conflict' && !args.includes('--ignore-conflicts')) out({ status: 1, name: 'SourceConflictError', message: 'There are changes in your local files that conflict with the org changes you\u2019re trying to retrieve.' });
+  if (mode === 'fail') out({ status: 1, name: 'RetrieveFailed', message: 'INVALID_CROSS_REFERENCE_KEY: something went wrong' });
+  const dirs = { ApexClass: ['classes', '.cls'], CustomField: ['objects', '.field-meta.xml'], Flow: ['flows', '.flow-meta.xml'], Layout: ['layouts', '.layout-meta.xml'], Report: ['reports', '.report-meta.xml'], ValidationRule: ['objects', '.validationRule-meta.xml'] };
+  const files = [];
+  const re = /<types>([\s\S]*?)<\/types>/g;
+  let m;
+  while ((m = re.exec(manifest))) {
+    const name = /<name>(.*?)<\/name>/.exec(m[1])[1];
+    const members = [...m[1].matchAll(/<members>(.*?)<\/members>/g)].map(x => x[1].replace(/&amp;/g, '&'));
+    for (const full of members) {
+      if (/Missing/.test(full)) { files.push({ fullName: full, type: name, state: 'Failed', error: 'Entity of type \'' + name + '\' named \'' + full + '\' cannot be found', filePath: '' }); continue; }
+      const [dir, ext] = dirs[name] || [name.toLowerCase(), '.' + name.toLowerCase() + '-meta.xml'];
+      let rel;
+      if (name === 'CustomField') { const [obj, f] = full.split('.'); rel = path.join('force-app/main/default/objects', obj, 'fields', f + ext); }
+      else if (name === 'ValidationRule') { const [obj, f] = full.split('.'); rel = path.join('force-app/main/default/objects', obj, 'validationRules', f + ext); }
+      else rel = path.join('force-app/main/default', dir, full + ext);
+      const abs = path.join(process.cwd(), rel);
+      const existed = fs.existsSync(abs);
+      fs.mkdirSync(path.dirname(abs), { recursive: true });
+      fs.writeFileSync(abs, '<!-- ' + name + ' ' + full + ' -->\n');
+      files.push({ fullName: full, type: name, state: existed ? 'Changed' : 'Created', filePath: abs });
+      if (name === 'ApexClass') { fs.writeFileSync(abs + '-meta.xml', '<x/>'); files.push({ fullName: full, type: name, state: existed ? 'Changed' : 'Created', filePath: abs + '-meta.xml' }); }
+    }
+  }
+  out({ status: 0, result: { done: true, status: 'Succeeded', success: true, files, fileProperties: [] }, warnings: [] });
+}
+out({ status: 1, name: 'UnknownCommand', message: 'fake sf does not know: ' + args.join(' ') });

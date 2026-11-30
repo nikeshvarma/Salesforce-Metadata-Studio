@@ -1,0 +1,18 @@
+# build output
+dist/
+*.vsix
+
+# dependencies (the extension has none; this keeps local experiments out)
+node_modules/
+
+# browser checks' output
+test/page/*.png
+test/page/p.html
+media/readme/.page.html
+__pycache__/
+
+# editors and systems
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json

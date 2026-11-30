@@ -1,0 +1,142 @@
+{
+  "name": "metadata-studio",
+  "displayName": "Metadata Studio",
+  "description": "Find any component in a Salesforce org as you type, and retrieve it in one click. A faster alternative to the Org Browser.",
+  "version": "1.2.2",
+  "publisher": "nikeshvarma",
+  "author": {
+    "name": "Nikesh Varma"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nikeshvarma/Metadata-Studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nikeshvarma/Metadata-Studio/issues"
+  },
+  "homepage": "https://github.com/nikeshvarma/Metadata-Studio#readme",
+  "license": "Apache-2.0",
+  "icon": "images/metadata-studio.png",
+  "galleryBanner": {
+    "color": "#0b2a4a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "salesforce",
+    "metadata",
+    "retrieve",
+    "org browser",
+    "sfdx",
+    "package.xml",
+    "search"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "metadataStudio",
+          "title": "Metadata Studio",
+          "icon": "images/metadata-studio-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "metadataStudio": [
+        {
+          "id": "metadataStudio.home",
+          "name": "Metadata Studio",
+          "icon": "images/metadata-studio-activity.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "metadataStudio.open",
+        "title": "Search and Retrieve",
+        "category": "Metadata Studio",
+        "icon": "$(search)"
+      },
+      {
+        "command": "metadataStudio.quickRetrieve",
+        "title": "Quick Retrieve\u2026",
+        "category": "Metadata Studio",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "metadataStudio.chooseOrg",
+        "title": "Choose Org",
+        "category": "Metadata Studio",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "metadataStudio.refresh",
+        "title": "Refresh Component List",
+        "category": "Metadata Studio",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "metadataStudio.quickRetrieve",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      }
+    ],
+    "configuration": {
+      "title": "Metadata Studio",
+      "properties": {
+        "metadataStudio.stripTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "The metadata types on the type strip, in order, by API name (or the name the page shows). For example: `ApexClass`, `ApexTrigger`, `CustomField`, `LightningComponentBundle`, `Flow`, `PermissionSet`, `Layout`, `FlexiPage`. Empty: the types you retrieve most, then common ones. Pinning a type in **More types** edits this list. Set it in the workspace settings to share one strip with your team."
+        },
+        "metadataStudio.closeAfterRetrieve": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Close the Metadata Studio page after a successful retrieve and show the retrieved files in the Explorer."
+        },
+        "metadataStudio.overwriteLocalChanges": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Pass `--ignore-conflicts` to `sf project retrieve start`, so a retrieve from a source-tracked org (sandbox or scratch org) overwrites local changes instead of stopping. Has no effect on production orgs."
+        },
+        "metadataStudio.refreshAfterHours": {
+          "type": "number",
+          "default": 24,
+          "minimum": 0,
+          "markdownDescription": "Read an org's component list again in the background when it is older than this many hours. `0` turns this off; **Refresh** always reads it again."
+        },
+        "metadataStudio.parallelRequests": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 10,
+          "markdownDescription": "How many Metadata API calls to make at the same time while reading an org."
+        },
+        "metadataStudio.sfPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the Salesforce CLI (`sf`), if it isn't on your PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "test:page": "python3 test/page/check.py",
+    "screenshots": "python3 tools/screenshots.py",
+    "package": "node tools/pack.js dist",
+    "release-notes": "node tools/release-notes.js"
+  }
+}

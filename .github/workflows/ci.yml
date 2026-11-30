@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # VS Code 1.90, the oldest the extension supports, runs extensions on Node 20
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: |
+          for f in extension.js src/*.js media/page.js tools/*.js test/*.js test/bin/sf; do
+            node --check "$f"
+          done
+      - name: Tests
+        run: node test/run.js
+
+  page:
+    name: Page checks (Chromium)
+    # pinned: on newer runner images Playwright can't install Chromium's dependencies
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Page checks
+        run: python test/page/check.py
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-screenshots
+          path: test/page/*.png
+          if-no-files-found: ignore
+
+  package:
+    name: Package
+    needs: [test, page]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Release notes exist for this version
+        run: node tools/release-notes.js > /dev/null
+      - name: Build the .vsix
+        run: node tools/pack.js dist
+      - name: Check the .vsix and run the tests from inside it
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          vsix="dist/metadata-studio-$version.vsix"
+          test -f "$vsix"
+          rm -rf /tmp/vsix && mkdir -p /tmp/vsix && unzip -q "$vsix" -d /tmp/vsix
+          grep -q "Version=\"$version\" Publisher=\"nikeshvarma\"" /tmp/vsix/extension.vsixmanifest
+          for f in package.json extension.js LICENSE.txt NOTICE.txt ThirdPartyNotices.txt images/metadata-studio.png media/page.js media/page.css; do
+            test -f "/tmp/vsix/extension/$f" || { echo "missing from the .vsix: $f"; exit 1; }
+          done
+          if unzip -Z1 "$vsix" | grep -qE '^extension/(test|tools|\.github|dist)/'; then
+            echo "development files are in the .vsix"; exit 1
+          fi
+          cp -r test /tmp/vsix/extension/
+          node /tmp/vsix/extension/test/run.js
+      - name: Keep the .vsix
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-studio-vsix
+          path: dist/*.vsix
+          if-no-files-found: error

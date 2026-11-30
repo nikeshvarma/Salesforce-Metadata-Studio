@@ -1,0 +1,61 @@
+name: Release
+
+# After CI passes on main: if the version in package.json has no tag yet,
+# tag the commit vX.Y.Z and publish a GitHub release with the .vsix and that
+# version's CHANGELOG notes. Pushing without changing the version releases nothing.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag and release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Is this version tagged already?
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is already tagged, so there is nothing to release."
+          else
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
+            echo "v$version is new: releasing it."
+          fi
+      - name: Build, tag and release
+        if: steps.version.outputs.tagged == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          node tools/release-notes.js "$VERSION" > dist/release-notes.md
+          node tools/pack.js dist
+          pre=""
+          case "$VERSION" in *-*) pre="--prerelease" ;; esac
+          gh release create "v$VERSION" "dist/metadata-studio-$VERSION.vsix" \
+            --target "$SHA" --title "Metadata Studio $VERSION" --notes-file dist/release-notes.md $pre

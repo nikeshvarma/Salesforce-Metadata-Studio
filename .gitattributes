@@ -1,0 +1,5 @@
+# LF everywhere, so scripts and tests behave the same on every platform
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.vsix binary
