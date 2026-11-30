@@ -37,6 +37,10 @@ The README's screenshots are made from the real page by `npm run screenshots`, w
 2. Add a `## <version>` section at the top of `CHANGELOG.md`. CI fails if it's missing.
 3. Merge to `main`. When CI passes, the **Release** workflow tags `v<version>` and publishes a GitHub release with the `.vsix` and the CHANGELOG notes.
 
+## Dependabot
+
+Once a month, Dependabot opens one pull request that updates the GitHub Actions the workflows use. CI runs on it like any other pull request. Merge it when it passes; it doesn't change the extension's version, so it never triggers a release. To turn it off, delete `.github/dependabot.yml`.
+
 ## Licence
 
 By contributing, you agree that your contributions are licensed under the [Apache License 2.0](LICENSE), as section 5 of the licence describes.

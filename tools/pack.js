@@ -14,6 +14,8 @@ for (const f of ship) {
   else fs.copyFileSync(from, to);
 }
 // LICENSE and NOTICE have no extension, which a .vsix's content types can't express; they ship as .txt
+// the README's relative links become full GitHub addresses, so its images show on the extension's page in VS Code
+fs.writeFileSync(path.join(ext, 'README.md'), require('./readme-links').absoluteReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), p));
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(ext, 'LICENSE.txt'));
 fs.copyFileSync(path.join(root, 'NOTICE'), path.join(ext, 'NOTICE.txt'));
 // the repository links the Marketplace shows (Source, Issues, Learn), from package.json

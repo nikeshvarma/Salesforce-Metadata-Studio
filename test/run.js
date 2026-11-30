@@ -429,24 +429,41 @@ test('icons: every icon package.json names exists, and the pack script ships it'
     assert.ok(panel.includes(f) && fs.existsSync(path.join(__dirname, '..', 'images', f)) && (!pack || pack.includes(f)), 'tab icon ' + f);
   }
 });
-test('README: every screenshot it shows exists, every screenshot is shown, each has alt text, and the contents links work', () => {
+test('README: relative links in the repository, full addresses in the .vsix; every screenshot exists and is shown', () => {
   const root = path.join(__dirname, '..');
+  const pkg = require('../package.json');
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  const BASE = 'https://github.com/nikeshvarma/Metadata-Studio';
+  const imgs = md => [...md.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].filter(m => !/badge|shields\.io/.test(m[2]));
+  const relative = md => [...md.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]).filter(h => !/^(https?:|#)/.test(h));
   const shotsDir = path.join(root, 'media', 'readme');
-  if (!fs.existsSync(shotsDir)) return; // run from a .vsix: the screenshots aren't shipped
-  const RAW = 'https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/';
-  const images = [...readme.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].filter(m => !/badge|shields\.io/.test(m[2]));
+  if (!fs.existsSync(shotsDir)) {
+    // run from a .vsix: this README was rewritten by the pack script, so VS Code can follow every link
+    assert.deepStrictEqual(relative(readme), [], 'no relative links in the packed README');
+    for (const [, , url] of imgs(readme)) assert.ok(url.startsWith(BASE + '/raw/HEAD/media/readme/'), url);
+    return;
+  }
+  // in the repository: relative, so GitHub shows the images even in a private repository
+  const images = imgs(readme);
   assert.ok(images.length >= 8, 'a screenshot for each feature');
   for (const [, alt, url] of images) {
-    assert.ok(url.startsWith(RAW), 'linked by its full GitHub address, so it shows in VS Code too: ' + url);
-    assert.ok(fs.existsSync(path.join(shotsDir, url.slice(RAW.length))), 'missing ' + url.slice(RAW.length));
+    assert.ok(url.startsWith('media/readme/'), 'relative image path: ' + url);
+    assert.ok(fs.existsSync(path.join(root, url)), 'missing ' + url);
     assert.ok(alt.trim().length > 15, 'alt text for ' + url);
   }
-  const shown = new Set(images.map(m => m[2].slice(RAW.length)));
+  const shown = new Set(images.map(m => path.basename(m[2])));
   for (const f of fs.readdirSync(shotsDir).filter(f => f.endsWith('.png'))) assert.ok(shown.has(f), 'not shown in the README: ' + f);
+  for (const h of relative(readme)) assert.ok(fs.existsSync(path.join(root, h)), 'link to a missing file: ' + h);
   const anchors = new Set([...readme.matchAll(/^#{2,3} (.+)$/gm)].map(m => m[1].toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-')));
   for (const [, a] of readme.matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(a), 'contents link to a missing heading: #' + a);
-  assert.ok(!/\]\((?!https?:|#)[^)]+\)/.test(readme), 'no relative links: they break on the extension page in VS Code');
+  // and the copy the pack script puts in the .vsix has full addresses only
+  const { absoluteReadme } = require('../tools/readme-links');
+  const packed = absoluteReadme(readme, pkg);
+  assert.deepStrictEqual(relative(packed), []);
+  for (const [, , url] of imgs(packed)) assert.ok(url.startsWith(BASE + '/raw/HEAD/media/readme/'), url);
+  assert.ok(packed.includes('](' + BASE + '/blob/HEAD/LICENSE)'), 'files link to their GitHub page');
+  assert.ok(packed.includes('](#features)'), 'anchors stay as they are');
+  assert.strictEqual(absoluteReadme('![a](./x.png) [b](https://e.com) [c](#d)', pkg), '![a](' + BASE + '/raw/HEAD/x.png) [b](https://e.com) [c](#d)');
 });
 test('release: the CHANGELOG has notes for this version, and the notes script refuses a version without', () => {
   const root = path.join(__dirname, '..');

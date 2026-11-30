@@ -1,6 +1,14 @@
+# Keeps the GitHub Actions the workflows use (checkout, setup-node, setup-python, upload-artifact)
+# up to date: once a month, all of them in one pull request. CI runs on it; merging it releases
+# nothing, because the extension's version in package.json doesn't change.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

@@ -1,12 +1,12 @@
 # Metadata Studio
 
-[![CI](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Metadata-Studio)](https://github.com/nikeshvarma/Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/LICENSE)
+[![CI](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikeshvarma/Metadata-Studio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/nikeshvarma/Metadata-Studio)](https://github.com/nikeshvarma/Metadata-Studio/releases/latest) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 
 **Find any component in a Salesforce org as you type, and retrieve it in one click.**
 
 Metadata Studio is a faster alternative to the Org Browser for Visual Studio Code. You don't need to know a component's type, and there's no tree to expand: one search covers every metadata type in the org, and the results retrieve straight into your Salesforce DX project.
 
-![Metadata Studio: a search for "invoice" across every type, grouped by type, with two components selected](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/search.png)
+![Metadata Studio: a search for "invoice" across every type, grouped by type, with two components selected](media/readme/search.png)
 
 *The screenshots use a fictional org with made-up components and people.*
 
@@ -39,13 +39,13 @@ Type any part of a name, such as `invoice`, `Opportunity.` or `InvoiceService`. 
 
 The start screen shows the types you work with as cards: how many of each the org has, and how many changed this week. Click a card to search inside that type. **Customize** chooses the cards, and recent searches are one click away, each with an × to remove it.
 
-![The start screen: type cards with counts, recent searches, and what changed this week](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/start.png)
+![The start screen: type cards with counts, recent searches, and what changed this week](media/readme/start.png)
 
 ### Search inside a type
 
 A chosen type sits as a chip in the search bar. With no words, it lists every component of that type, A to Z. With words, it searches inside it. Remove a chip with its ×, or press Backspace in an empty search.
 
-![Searching for "invoice" inside Apex classes, with an Apex class chip in the search bar](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/scope.png)
+![Searching for "invoice" inside Apex classes, with an Apex class chip in the search bar](media/readme/scope.png)
 
 ### Type a type's name
 
@@ -55,7 +55,7 @@ Typing a type's name offers that type under the search bar:
 
 Press Tab to pick the first.
 
-![Typing "perm" offers Permission set, Permission set group and Custom permission](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/suggest.png)
+![Typing "perm" offers Permission set, Permission set group and Custom permission](media/readme/suggest.png)
 
 ### Every type in the org
 
@@ -65,7 +65,7 @@ Press Tab to pick the first.
 
 The pin adds a type to the cards or removes it.
 
-![The type picker: every type in the org, with counts, pins and ticks](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/types.png)
+![The type picker: every type in the org, with counts, pins and ticks](media/readme/types.png)
 
 ### Tick, review, retrieve
 
@@ -73,13 +73,13 @@ Tick components from any type by clicking a row or pressing Space. A floating ba
 - **Retrieve** pulls them all into your project, or
 - the copy button copies them as a `package.xml` for a change set, a deployment tool or your own `manifest/` folder.
 
-![Six components ticked, with the Review sheet open above the floating action bar](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/review.png)
+![Six components ticked, with the Review sheet open above the floating action bar](media/readme/review.png)
 
 ### Filters
 
 The filter menu limits results to what changed today, or in the last 7, 30 or 90 days. **Hide managed packages** leaves out components from installed packages.
 
-![The filter menu, with Changed and Hide managed packages](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/filters.png)
+![The filter menu, with Changed and Hide managed packages](media/readme/filters.png)
 
 ### When nothing matches
 
@@ -90,13 +90,13 @@ If a search finds nothing, Metadata Studio says so and offers what helps:
 
 It also tells you when the filters are hiding matches. And it quietly checks the org again in case the component was just created.
 
-![Nothing found, with a note that the filters hide two matches from a managed package](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/empty.png)
+![Nothing found, with a note that the filters hide two matches from a managed package](media/readme/empty.png)
 
 ### Light, dark and high contrast
 
 Every colour comes from your VS Code theme, so the page matches light, dark, high-contrast and custom themes.
 
-![The start screen in a light theme](https://github.com/nikeshvarma/Metadata-Studio/raw/HEAD/media/readme/start-light.png)
+![The start screen in a light theme](media/readme/start-light.png)
 
 ### Quick retrieve
 
@@ -181,7 +181,7 @@ Retrieving runs `sf project retrieve start --manifest` in your project, so files
 - **What's saved:** component names, types, who last changed them and when. Nothing else from the org is stored.
 - **What's sent:** the page runs under a strict Content Security Policy, with no remote scripts, styles or images. The extension sends no telemetry.
 
-See [SECURITY.md](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/SECURITY.md) to report a vulnerability.
+See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## Known limitations
 
@@ -205,10 +205,10 @@ The browser checks and screenshots need Python 3 with Playwright. CI runs the te
 
 ## Contributing
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/CONTRIBUTING.md). This project follows a [code of conduct](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). This project follows a [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 
-Copyright 2026 Nikesh Varma. Licensed under the [Apache License 2.0](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/LICENSE); see also [NOTICE](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/NOTICE). Icons are from [Lucide](https://lucide.dev) (ISC); see [ThirdPartyNotices.txt](https://github.com/nikeshvarma/Metadata-Studio/blob/HEAD/ThirdPartyNotices.txt).
+Copyright 2026 Nikesh Varma. Licensed under the [Apache License 2.0](LICENSE); see also [NOTICE](NOTICE). Icons are from [Lucide](https://lucide.dev) (ISC); see [ThirdPartyNotices.txt](ThirdPartyNotices.txt).
 
 Salesforce is a trademark of Salesforce, Inc. Metadata Studio isn't affiliated with or endorsed by Salesforce.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- **Fixed: the README's screenshots didn't show on GitHub in a private repository.** They were linked by their full GitHub address, which GitHub fetches anonymously, so a private repository answers 404. The README now uses relative paths, which GitHub shows whether the repository is public or private. The pack script turns them into full addresses inside the `.vsix`, so they show on the extension's page in VS Code once the repository is public.
+- **Dependabot is quieter.** It now opens one pull request a month for all the workflows' actions, instead of one per action per week. CONTRIBUTING explains these pull requests: they never change the extension's version, so they never release anything.
+
 ## 1.2.2
 
 - **A README with screenshots.** It's reorganised like a professional project's: a hero image, then a section for each feature with its own screenshot, followed by installation, requirements, usage (keys and commands), settings, how it works, privacy and security, known limitations, development, contributing and the licence.
