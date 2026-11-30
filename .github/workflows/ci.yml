@@ -23,7 +23,7 @@ jobs:
         # VS Code 1.90, the oldest the extension supports, runs extensions on Node 20
         node: [20, 22]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
@@ -40,8 +40,8 @@ jobs:
     # pinned: on newer runner images Playwright can't install Chromium's dependencies
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install Playwright and Chromium
@@ -63,7 +63,7 @@ jobs:
     needs: [test, page]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
